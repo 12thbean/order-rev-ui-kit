@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order-Rev Premium UI Kit — for approval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<style>
+:root{
+  --bg:#fcfcfd; --sunken:#f4f5f7; --card:#fff; --fg:#14161f; --mut:#6b7280; --lbl:#565d6b;
+  --pri:#5952E1; --prit:#6259E8; --prih:#4A40C6; --acc:#F1EEFD; --accfg:#4A40C6; --ring:#8471EE;
+  --bd:#e8e8ee; --inp:#dfdfe7; --rowh:rgba(28,25,40,.03); --rowsel:#F1EEFD;
+  --sc:#057a55; --scb:#ecfdf3; --scbd:#c6f0db; --wn:#b45309; --wnb:#fff7ed; --wnbd:#fed7aa;
+  --dg:#b42318; --dgs:#d92d20; --dgb:#fef3f2; --dgbd:#fcd9d3; --if:#0369a1; --ifb:#eaf4fb; --ifbd:#bfe0f5;
+  --or:#c2590c; --orb:#fdf1e7; --orbd:#f3c79b;
+  --elev:0 1px 2px rgba(28,25,40,.05),0 1px 1px rgba(28,25,40,.04),0 0 0 1px rgba(28,25,40,.025);
+  --ov:0 0 0 1px rgba(28,25,40,.04),0 6px 16px -6px rgba(28,25,40,.12),0 18px 44px -14px rgba(28,25,40,.2);
+  --glass:rgba(252,252,253,.72);
+}
+html[data-theme="dark"]{
+  --bg:#0a0a0c; --sunken:#1c1c21; --card:#141417; --fg:#f4f4f6; --mut:#a8a8b3; --lbl:#9a9aa5;
+  --pri:#8471EE; --prit:#8C7AF0; --prih:#A092F2; --acc:#211d33; --accfg:#cbbff7; --ring:#8471EE;
+  --bd:#26262d; --inp:#2a2a32; --rowh:rgba(132,113,238,.08); --rowsel:rgba(132,113,238,.16);
+  --sc:#34d399; --scb:rgba(52,211,153,.12); --scbd:rgba(52,211,153,.3);
+  --wn:#fbbf24; --wnb:rgba(251,191,36,.12); --wnbd:rgba(251,191,36,.3);
+  --dg:#f97066; --dgs:#f97066; --dgb:rgba(249,112,102,.12); --dgbd:rgba(249,112,102,.3);
+  --if:#7dd3fc; --ifb:rgba(125,211,252,.12); --ifbd:rgba(125,211,252,.3);
+  --or:#fb923c; --orb:rgba(251,146,60,.12); --orbd:rgba(251,146,60,.3);
+  --elev:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.5),0 0 0 1px #1f1f25;
+  --ov:0 12px 32px -8px rgba(0,0,0,.6),0 0 0 1px #1f1f25; --glass:rgba(10,10,12,.72);
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;line-height:1.5;transition:background .2s;}
+a{color:inherit;}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:11px 22px;
+  background:var(--glass);backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid var(--bd);}
+.brand{display:flex;align-items:center;gap:10px;}
+.mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(180deg,var(--prit),var(--pri));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(74,64,198,.3);}
+.nav{display:flex;gap:3px;margin-left:8px;}
+.nav a{font-size:13px;font-weight:500;color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:7px;}
+.nav a:hover{color:var(--fg);background:var(--rowh);}
+.pill{font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;background:var(--wnb);color:var(--wn);border:1px solid var(--wnbd);}
+.tgl{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:7px;
+  border:1px solid var(--bd);background:var(--card);color:var(--fg);font:500 12.5px Inter;cursor:pointer;box-shadow:var(--elev);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px;}
+.sec{padding:44px 0 8px;scroll-margin-top:64px;border-top:1px solid var(--bd);}
+.sec:first-of-type{border-top:none;}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--pri);}
+h1{font-size:32px;font-weight:600;letter-spacing:-.022em;margin:8px 0 6px;}
+h2.t{font-size:22px;font-weight:600;letter-spacing:-.018em;margin:4px 0 18px;}
+h3.t{font-size:15px;font-weight:600;margin:26px 0 12px;}
+.lead{font-size:15px;color:var(--mut);max-width:760px;margin:0 0 6px;}
+.ov{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--lbl);}
+.muted{color:var(--mut);}
+.grid{display:grid;gap:16px;}
+.card{background:var(--card);border-radius:9px;box-shadow:var(--elev);padding:16px;}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px;}
+.sw{height:34px;border-radius:7px;border:1px solid rgba(0,0,0,.05);}
+.cap{font-size:11px;color:var(--mut);margin-top:5px;}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid;}
+.dot{width:6px;height:6px;border-radius:50%;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 12px;border-radius:7px;font:600 13px Inter;border:1px solid transparent;cursor:pointer;white-space:nowrap;}
+.pri{background:linear-gradient(180deg,var(--prit),var(--pri));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(74,64,198,.24);}
+html[data-theme="dark"] .pri{color:#0a0a0c;}
+.sec2{background:var(--acc);color:var(--accfg);} .gho{background:transparent;color:var(--mut);}
+.out{background:var(--card);color:var(--fg);border-color:var(--inp);box-shadow:var(--elev);} .dan{background:var(--dgs);color:#fff;}
+.kbd{font:500 10px ui-monospace,monospace;color:var(--mut);background:var(--sunken);border:1px solid var(--bd);border-radius:4px;padding:1px 5px;}
+.mi{display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;margin:0 4px;border-radius:7px;font-size:13px;cursor:pointer;}
+.lbl{font-size:12px;font-weight:500;color:var(--lbl);margin-bottom:5px;display:block;}
+.inp{height:30px;width:100%;border:1px solid var(--inp);border-radius:7px;padding:0 10px;font:400 13px Inter;color:var(--fg);background:var(--card);outline:none;}
+.av{border-radius:50%;background:var(--acc);color:var(--accfg);display:flex;align-items:center;justify-content:center;font-weight:600;}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;font:500 12.5px Inter;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;box-shadow:var(--elev);}
+.tr{display:grid;grid-template-columns:26px minmax(140px,1fr) 104px 64px 96px 78px 32px;align-items:center;font-size:13px;}
+.tr>div{padding:9px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rt{text-align:right;}
+.cb{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--inp);display:inline-block;}
+.cbon{background:var(--pri);border-color:var(--pri);display:inline-flex;align-items:center;justify-content:center;color:#fff;}
+table.tk{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px;}
+table.tk th{text-align:left;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--lbl);padding:7px 10px;border-bottom:1px solid var(--bd);}
+table.tk td{padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:middle;}
+table.tk td code{font:500 12px ui-monospace,monospace;color:var(--fg);background:var(--sunken);padding:1px 6px;border-radius:4px;}
+.tag{display:inline-block;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:5px;}
+.tag-keep{background:var(--scb);color:var(--sc);border:1px solid var(--scbd);}
+.tag-adj{background:var(--wnb);color:var(--wn);border:1px solid var(--wnbd);}
+.tag-add{background:var(--acc);color:var(--accfg);}
+.tag-warn{background:var(--orb);color:var(--or);border:1px solid var(--orbd);}
+.swatchdot{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:7px;border:1px solid rgba(0,0,0,.06);}
+.quote{border-left:3px solid var(--pri);background:var(--rowh);border-radius:0 9px 9px 0;padding:14px 18px;margin:14px 0;font-size:13.5px;color:var(--fg);}
+.quote p{margin:0 0 10px;} .quote p:last-child{margin:0;} .quote b{font-weight:600;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+html[data-theme="dark"] .spin{border-color:rgba(0,0,0,.3);border-top-color:#0a0a0c;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:760px){.two{grid-template-columns:1fr;} .nav{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="mark"></span><span style="font-size:14px;font-weight:600;letter-spacing:-.01em;">Order-Rev UI Kit</span></div>
+  <nav class="nav">
+    <a href="#overview">Overview</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#surfaces">Surfaces</a><a href="#reference">Reference</a>
+  </nav>
+  <span class="pill" style="margin-left:auto;">Draft · awaiting approval</span>
+  <button class="tgl" id="tgl"><i class="ph ph-circle-half-tilt"></i><span id="tgl-label">Dark</span></button>
+</div>
+
+<div class="wrap">
+
+<!-- OVERVIEW -->
+<section class="sec" id="overview">
+  <div class="eyebrow">Super-premium · 25th pass</div>
+  <h1>The Order-Rev Premium UI&nbsp;Kit</h1>
+  <p class="lead">One accent (Zendrop purple). Compact, finance-grade density. Engraved tabular figures. Warm, tight shadows and a single believable plane of light. This kit <b>formalizes and elevates the design system already in <code style="font:500 13px ui-monospace,monospace;">.ods-root</code></b> — it doesn't replace it. Flip the theme (top right) to see every surface in dark.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:22px;">
+    <div class="card"><div class="ov" style="margin-bottom:7px;">Surfaces designed</div><div style="font-size:15px;font-weight:600;">Client detail page<br>+ dense data table</div><div class="cap" style="margin-top:6px;">the two you pointed me at</div></div>
+    <div class="card"><div class="ov" style="margin-bottom:7px;">Icon system</div><div style="font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;"><i class="ph-duotone ph-feather" style="color:var(--pri);font-size:22px;"></i>Phosphor</div><div class="cap" style="margin-top:6px;">retires the heroicons + lucide split</div></div>
+    <div class="card"><div class="ov" style="margin-bottom:7px;">Desktop decision</div><div style="font-size:15px;font-weight:600;">Elevate desktop too</div><div class="cap" style="margin-top:6px;">your call — verified at every width before final</div></div>
+    <div class="card"><div class="ov" style="margin-bottom:7px;">Status</div><div style="font-size:15px;font-weight:600;">Nothing wired yet</div><div class="cap" style="margin-top:6px;">no code / instructions changed until you approve</div></div>
+  </div>
+</section>
+
+<!-- FOUNDATIONS -->
+<section class="sec" id="foundations">
+  <div class="eyebrow">01 — Foundations</div>
+  <h2 class="t">The design language</h2>
+
+  <h3 class="t">Surface ladder — elevation by light, not boxes</h3>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);">
+    <div><div class="sw" style="background:var(--sunken);"></div><div class="cap">sunken</div></div>
+    <div><div class="sw" style="background:var(--bg);"></div><div class="cap">base</div></div>
+    <div><div class="sw" style="background:var(--card);box-shadow:var(--elev);"></div><div class="cap">card</div></div>
+    <div><div class="sw" style="background:var(--card);box-shadow:var(--ov);"></div><div class="cap">popover</div></div>
+    <div><div class="sw" style="background:var(--card);box-shadow:0 24px 56px -16px rgba(74,64,198,.22),0 2px 6px rgba(28,25,40,.12);"></div><div class="cap">overlay</div></div>
+  </div>
+
+  <h3 class="t">Brand ramp — purple, the only accent</h3>
+  <div class="grid" style="grid-template-columns:repeat(10,1fr);gap:5px;">
+    <div><div class="sw" style="background:#F1EEFD;"></div><div class="cap">50</div></div>
+    <div><div class="sw" style="background:#E4DEFC;"></div><div class="cap">100</div></div>
+    <div><div class="sw" style="background:#C9BDF8;"></div><div class="cap">200</div></div>
+    <div><div class="sw" style="background:#AE9CF4;"></div><div class="cap">300</div></div>
+    <div><div class="sw" style="background:#8471EE;"></div><div class="cap">400·ring</div></div>
+    <div><div class="sw" style="background:#5952E1;outline:2px solid #5952E1;outline-offset:1px;"></div><div class="cap">500·pri</div></div>
+    <div><div class="sw" style="background:#4A40C6;"></div><div class="cap">600</div></div>
+    <div><div class="sw" style="background:#3B30A0;"></div><div class="cap">700</div></div>
+    <div><div class="sw" style="background:#2C2178;"></div><div class="cap">800</div></div>
+    <div><div class="sw" style="background:#1A1247;"></div><div class="cap">900</div></div>
+  </div>
+
+  <div class="two" style="margin-top:26px;">
+    <div>
+      <h3 class="t" style="margin-top:0;">Semantic — state only, never decoration</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="chip" style="background:var(--scb);color:var(--sc);border-color:var(--scbd);"><span class="dot" style="background:var(--sc);"></span>Success</span>
+        <span class="chip" style="background:var(--wnb);color:var(--wn);border-color:var(--wnbd);"><span class="dot" style="background:var(--wn);"></span>Warning</span>
+        <span class="chip" style="background:var(--dgb);color:var(--dg);border-color:var(--dgbd);"><span class="dot" style="background:var(--dgs);"></span>Danger</span>
+        <span class="chip" style="background:var(--ifb);color:var(--if);border-color:var(--ifbd);"><span class="dot" style="background:var(--if);"></span>Info</span>
+        <span class="chip" style="background:var(--orb);color:var(--or);border-color:var(--orbd);"><span class="dot" style="background:var(--or);"></span>Attention</span>
+        <span class="chip" style="background:var(--acc);color:var(--accfg);border-color:transparent;"><span class="dot" style="background:var(--pri);"></span>Accent</span>
+      </div>
+    </div>
+    <div>
+      <h3 class="t" style="margin-top:0;">Data-viz — colorblind-safe, accent-first</h3>
+      <div style="display:flex;gap:5px;margin-bottom:8px;">
+        <div style="flex:1;height:18px;border-radius:4px;background:#5952E1;"></div><div style="flex:1;height:18px;border-radius:4px;background:#0072B2;"></div>
+        <div style="flex:1;height:18px;border-radius:4px;background:#E69F00;"></div><div style="flex:1;height:18px;border-radius:4px;background:#009E73;"></div>
+        <div style="flex:1;height:18px;border-radius:4px;background:#CC79A7;"></div><div style="flex:1;height:18px;border-radius:4px;background:#56B4E9;"></div>
+        <div style="flex:1;height:18px;border-radius:4px;background:#D55E00;"></div><div style="flex:1;height:18px;border-radius:4px;background:#6b7280;"></div>
+      </div>
+      <div style="height:14px;border-radius:4px;background:linear-gradient(90deg,#F1EEFD,#D9D2F7,#B5A8F0,#8471EE,#5952E1,#4A40C6);"></div>
+      <div class="cap">sequential purple ramp · for heatmaps</div>
+    </div>
+  </div>
+
+  <h3 class="t">Type scale — Inter, hierarchy by size + tracking (weights 400 / 500 / 600)</h3>
+  <div class="panel">
+    <div style="display:flex;flex-direction:column;gap:13px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1;">$1,284,402</span><span class="cap">display 28 · 600 · −.02em</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:22px;font-weight:600;letter-spacing:-.018em;">Acme Corporation</span><span class="cap">h1 record title 22 · 600</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:18px;font-weight:600;letter-spacing:-.014em;">Fulfillment health</span><span class="cap">h2 section 18 · 600</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:16px;font-weight:600;letter-spacing:-.011em;">Open invoices</span><span class="cap">h3 card 16 · 600</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:14px;">Body copy and table prose at fourteen pixels.</span><span class="cap">body 14 · 400</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span style="font-size:13px;">1,204 orders · $48,210.00 · Jun 21</span><span class="cap">table 13 · tabular</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;"><span class="ov" style="font-size:11px;">Monthly recurring revenue</span><span class="cap">overline 11 · +.06em</span></div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:26px;">
+    <div>
+      <h3 class="t" style="margin-top:0;">Elevation</h3>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;height:54px;background:var(--card);border-radius:9px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);">resting</div>
+        <div style="flex:1;height:54px;background:var(--card);border-radius:9px;box-shadow:var(--elev);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);">raised</div>
+        <div style="flex:1;height:54px;background:var(--card);border-radius:9px;box-shadow:var(--ov);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);">overlay</div>
+      </div>
+    </div>
+    <div>
+      <h3 class="t" style="margin-top:0;">Radius tiers</h3>
+      <div style="display:flex;gap:12px;align-items:flex-end;">
+        <div style="text-align:center;"><div style="width:42px;height:42px;background:var(--acc);border:1px solid var(--bd);border-radius:4px;"></div><div class="cap">4 xs</div></div>
+        <div style="text-align:center;"><div style="width:42px;height:42px;background:var(--acc);border:1px solid var(--bd);border-radius:7px;"></div><div class="cap">7 ctrl</div></div>
+        <div style="text-align:center;"><div style="width:42px;height:42px;background:var(--acc);border:1px solid var(--bd);border-radius:9px;"></div><div class="cap">9 card</div></div>
+        <div style="text-align:center;"><div style="width:42px;height:42px;background:var(--acc);border:1px solid var(--bd);border-radius:12px;"></div><div class="cap">12 pop</div></div>
+        <div style="text-align:center;"><div style="width:42px;height:42px;background:var(--acc);border:1px solid var(--bd);border-radius:50%;"></div><div class="cap">full</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="sec" id="components">
+  <div class="eyebrow">02 — Components</div>
+  <h2 class="t">The catalog, rendered</h2>
+
+  <h3 class="t" style="margin-top:0;">Buttons — primary is gradient-lit; one accent only</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <button class="btn pri"><i class="ph ph-plus"></i>Primary</button>
+    <button class="btn sec2">Secondary</button>
+    <button class="btn gho">Ghost</button>
+    <button class="btn out"><i class="ph ph-download"></i>Outline</button>
+    <button class="btn dan"><i class="ph ph-trash"></i>Danger</button>
+    <span style="width:1px;height:24px;background:var(--bd);"></span>
+    <button class="btn pri" style="height:28px;padding:0 10px;">sm</button>
+    <button class="btn pri">md</button>
+    <button class="btn pri" style="height:36px;padding:0 16px;font-size:14px;">lg</button>
+    <button class="btn pri" style="height:44px;padding:0 20px;font-size:15px;">xl</button>
+    <span style="width:1px;height:24px;background:var(--bd);"></span>
+    <button class="btn pri" style="outline:2px solid var(--pri);outline-offset:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 3px rgba(132,113,238,.24);">Focus</button>
+    <button class="btn pri" style="opacity:.5;cursor:not-allowed;">Disabled</button>
+    <button class="btn pri"><span class="spin"></span>Saving</button>
+    <button class="btn out" style="width:30px;padding:0;" aria-label="More"><i class="ph ph-dots-three"></i></button>
+  </div>
+
+  <div class="two" style="margin-top:26px;">
+    <div>
+      <h3 class="t" style="margin-top:0;">Form controls</h3>
+      <label class="lbl">Client name</label>
+      <input class="inp" value="Acme Corporation" style="border-color:var(--ring);box-shadow:0 0 0 3px rgba(132,113,238,.22);margin-bottom:12px;">
+      <label class="lbl">Credit limit</label>
+      <input class="inp" value="−$2,400.00" style="border-color:var(--dgs);box-shadow:0 0 0 3px rgba(217,45,32,.16);color:var(--dg);">
+      <div style="font-size:11px;color:var(--dg);margin-top:5px;display:flex;align-items:center;gap:4px;"><i class="ph ph-warning-circle"></i>Balance is below zero.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:32px;height:18px;border-radius:999px;background:var(--pri);position:relative;display:inline-block;"><span style="position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);"></span></span>
+          <span style="font-size:13px;">Auto-charge</span>
+        </div>
+        <div style="display:inline-flex;background:var(--sunken);border-radius:9px;padding:3px;gap:2px;">
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;border-radius:7px;background:var(--card);box-shadow:var(--elev);">Compact</span>
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;color:var(--mut);">Regular</span>
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;color:var(--mut);">Relaxed</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 class="t" style="margin-top:0;">Status — color + icon + word, always</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="chip" style="background:var(--scb);color:var(--sc);border-color:var(--scbd);"><i class="ph-fill ph-check-circle"></i>Active</span>
+        <span class="chip" style="background:var(--wnb);color:var(--wn);border-color:var(--wnbd);"><i class="ph ph-clock"></i>Pending</span>
+        <span class="chip" style="background:var(--ifb);color:var(--if);border-color:var(--ifbd);"><i class="ph ph-circle-notch"></i>Processing</span>
+        <span class="chip" style="background:var(--dgb);color:var(--dg);border-color:var(--dgbd);"><i class="ph-fill ph-x-circle"></i>Failed</span>
+        <span class="chip" style="background:var(--orb);color:var(--or);border-color:var(--orbd);"><i class="ph ph-warning"></i>At risk</span>
+        <span class="chip" style="background:var(--sunken);color:var(--mut);border-color:var(--bd);"><span class="dot" style="background:#9ca3af;"></span>Inactive</span>
+      </div>
+      <h3 class="t">Dropdown — neutral hover, accent = selected</h3>
+      <div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--ov);padding:5px 0;max-width:250px;">
+        <div class="mi"><i class="ph ph-pencil-simple" style="color:var(--mut);"></i>Edit client<span style="margin-left:auto;" class="kbd">E</span></div>
+        <div class="mi" style="background:var(--acc);color:var(--accfg);"><i class="ph-fill ph-check-circle"></i>Mark reviewed<span style="margin-left:auto;" class="kbd">R</span></div>
+        <div class="mi"><i class="ph ph-copy" style="color:var(--mut);"></i>Copy client ID<span style="margin-left:auto;" class="kbd">⌘C</span></div>
+        <div style="height:1px;background:var(--bd);margin:5px 8px;"></div>
+        <div class="mi" style="color:var(--dg);"><i class="ph ph-trash"></i>Delete client</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t">Metric tiles — engraved figures, contained delta</h3>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="card">
+      <div class="ov" style="margin-bottom:7px;">Net revenue</div>
+      <div style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1;">$48,210</div>
+      <div style="margin-top:8px;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--sc);background:var(--scb);padding:2px 7px;border-radius:5px;"><i class="ph-bold ph-trend-up" style="font-size:12px;"></i>12.4%</div>
+    </div>
+    <div class="card">
+      <div class="ov" style="margin-bottom:7px;">Orders / day</div>
+      <div style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1;">1,204</div>
+      <div style="margin-top:8px;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--dg);background:var(--dgb);padding:2px 7px;border-radius:5px;"><i class="ph-bold ph-trend-down" style="font-size:12px;"></i>3.1%</div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="ov">Fulfillment</div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;">
+        <div style="font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1;">94<span style="font-size:16px;">%</span></div>
+        <svg width="92" height="32" viewBox="0 0 92 32" fill="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5952E1" stop-opacity=".18"/><stop offset="1" stop-color="#5952E1" stop-opacity="0"/></linearGradient></defs><path d="M2 24 L15 19 L28 21 L41 13 L54 15 L67 8 L80 10 L90 4 L90 32 L2 32 Z" fill="url(#g1)"/><path d="M2 24 L15 19 L28 21 L41 13 L54 15 L67 8 L80 10 L90 4" stroke="#5952E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="4" r="2.5" fill="#5952E1" stroke="var(--card)" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:26px;align-items:stretch;">
+    <div class="card" style="text-align:center;padding:26px 16px;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,var(--acc) 0%,transparent 62%);"></div>
+      <div style="position:relative;">
+        <i class="ph-duotone ph-folder-open" style="font-size:44px;color:var(--pri);"></i>
+        <div style="font-size:15px;font-weight:600;margin-top:10px;">No invoices yet</div>
+        <div style="font-size:13px;color:var(--mut);margin-top:3px;">Invoices appear here once an order ships.</div>
+        <button class="btn pri" style="margin-top:14px;"><i class="ph ph-plus"></i>Create invoice</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="display:flex;align-items:flex-start;gap:10px;box-shadow:var(--ov);">
+        <i class="ph-fill ph-check-circle" style="color:var(--sc);font-size:18px;margin-top:1px;"></i>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:500;">Payment terms saved</div><div style="font-size:12px;color:var(--mut);margin-top:1px;">Net 15 · applied to Acme Corporation.</div></div>
+        <span style="font-size:12px;font-weight:500;color:var(--pri);cursor:pointer;">Undo</span>
+        <i class="ph ph-x" style="color:var(--mut);cursor:pointer;"></i>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="ov" style="margin-bottom:12px;">Phosphor weights &amp; sizes</div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><i class="ph ph-user" style="font-size:24px;"></i><span style="font-size:11px;color:var(--mut);">regular</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><i class="ph-bold ph-user" style="font-size:24px;"></i><span style="font-size:11px;color:var(--mut);">bold</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;"><i class="ph-fill ph-user" style="font-size:24px;"></i><span style="font-size:11px;color:var(--mut);">fill</span></span>
+          <span style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--pri);"><i class="ph-duotone ph-user" style="font-size:24px;"></i><span style="font-size:11px;color:var(--mut);">duotone</span></span>
+          <span style="margin-left:auto;display:flex;align-items:flex-end;gap:9px;color:var(--mut);"><i class="ph ph-circle" style="font-size:14px;"></i><i class="ph ph-circle" style="font-size:16px;"></i><i class="ph ph-circle" style="font-size:18px;"></i><i class="ph ph-circle" style="font-size:20px;"></i><i class="ph ph-circle" style="font-size:24px;"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURFACES -->
+<section class="sec" id="surfaces">
+  <div class="eyebrow">03 — The two surfaces</div>
+  <h2 class="t">Client detail header + dense data table</h2>
+
+  <div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:var(--elev);">
+    <div style="border-bottom:1px solid var(--bd);">
+      <div style="display:flex;align-items:center;gap:11px;padding:16px 18px;">
+        <button class="tbtn" style="width:30px;height:30px;padding:0;justify-content:center;" aria-label="Back"><i class="ph ph-arrow-left"></i></button>
+        <span class="av" style="width:34px;height:34px;font-size:12px;">AC</span>
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+            <span style="font-size:22px;font-weight:600;letter-spacing:-.018em;line-height:1.1;">Acme Corporation</span>
+            <span class="chip" style="background:var(--scb);color:var(--sc);border-color:var(--scbd);"><i class="ph-fill ph-check-circle"></i>Active</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;font:500 11.5px ui-monospace,monospace;color:var(--mut);background:var(--sunken);border:1px solid var(--bd);border-radius:5px;padding:2px 8px;">#48217<i class="ph ph-copy"></i></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-top:5px;">
+            <span>ar@acme.co</span><span style="opacity:.5;">·</span><span>AM Dana Lee</span><span style="opacity:.5;">·</span><span style="display:inline-flex;align-items:center;gap:3px;cursor:pointer;">3 stores<i class="ph ph-caret-down" style="font-size:10px;"></i></span>
+          </div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:9px;">
+          <span class="chip" style="background:var(--orb);color:var(--or);border-color:var(--orbd);"><span class="dot" style="background:var(--or);"></span>8d oldest unfulfilled<i class="ph ph-caret-right" style="font-size:10px;"></i></span>
+          <button class="tbtn">Actions<i class="ph ph-caret-down" style="font-size:11px;"></i></button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;padding:0 18px 12px;font-size:12.5px;flex-wrap:wrap;">
+        <span style="display:inline-flex;align-items:baseline;gap:6px;"><b style="font-weight:600;">$48,210</b><em style="font-style:normal;font-weight:600;font-size:11px;color:var(--sc);">↑12%</em></span>
+        <span style="width:1px;height:13px;background:var(--bd);"></span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;"><span class="ov" style="font-size:10px;">Margin</span><b style="font-weight:600;">38.2%</b></span>
+        <span style="width:1px;height:13px;background:var(--bd);"></span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;"><span class="ov" style="font-size:10px;">OPD</span><b style="font-weight:600;">1,204</b></span>
+        <span style="width:1px;height:13px;background:var(--bd);"></span>
+        <span style="display:inline-flex;align-items:baseline;gap:5px;"><b style="font-weight:600;">94%</b><span class="ov" style="font-size:10px;">via Zendrop</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:2px;padding:0 14px;flex-wrap:wrap;">
+        <span style="position:relative;font-size:13px;font-weight:600;padding:9px 12px 12px;">Overview<span style="position:absolute;left:10px;right:10px;bottom:1px;height:2px;border-radius:999px;background:var(--pri);"></span></span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:9px 12px;">Finances</span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:9px 12px;">Fulfillment</span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:9px 12px;">Orders</span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:9px 12px;">Tools</span>
+      </div>
+    </div>
+
+    <div style="padding:18px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:7px;height:30px;flex:1;min-width:180px;max-width:260px;border:1px solid var(--inp);border-radius:7px;padding:0 10px;background:var(--card);color:var(--mut);font-size:13px;"><i class="ph ph-magnifying-glass"></i><span>Search clients</span><span class="kbd" style="margin-left:auto;">/</span></div>
+        <button class="tbtn"><i class="ph ph-funnel"></i>Filters</button>
+        <button class="tbtn"><i class="ph ph-columns"></i>Columns</button>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden;box-shadow:var(--elev);">
+        <div class="tr ov" style="background:var(--sunken);border-bottom:1px solid var(--bd);font-size:10.5px;">
+          <div><span class="cb"></span></div><div>Client</div><div>Status</div><div class="rt">Orders</div><div class="rt" style="color:var(--fg);display:flex;align-items:center;justify-content:flex-end;gap:3px;">Revenue<i class="ph-bold ph-caret-down" style="font-size:10px;color:var(--pri);"></i></div><div>Last order</div><div></div>
+        </div>
+        <div class="tr" style="position:relative;background:var(--rowsel);border-bottom:1px solid var(--bd);">
+          <span style="position:absolute;left:3px;top:5px;bottom:5px;width:3px;border-radius:999px;background:var(--pri);"></span>
+          <div><span class="cb cbon"><i class="ph-bold ph-check" style="font-size:10px;"></i></span></div>
+          <div style="display:flex;align-items:center;gap:9px;"><span class="av" style="width:24px;height:24px;font-size:10px;">AC</span><span style="font-weight:500;">Acme Corporation</span></div>
+          <div><span class="chip" style="background:var(--scb);color:var(--sc);border-color:var(--scbd);"><i class="ph-fill ph-check-circle"></i>Active</span></div>
+          <div class="rt">1,204</div><div class="rt" style="font-weight:500;">$48,210.00</div><div style="color:var(--mut);">Jun 21</div><div style="color:var(--mut);text-align:center;"><i class="ph ph-dots-three"></i></div>
+        </div>
+        <div class="tr" style="background:var(--rowh);border-bottom:1px solid var(--bd);">
+          <div><span class="cb"></span></div>
+          <div style="display:flex;align-items:center;gap:9px;"><span class="av" style="width:24px;height:24px;font-size:10px;">NT</span><span style="font-weight:500;">Northwind Traders</span></div>
+          <div><span class="chip" style="background:var(--wnb);color:var(--wn);border-color:var(--wnbd);"><i class="ph ph-clock"></i>Pending</span></div>
+          <div class="rt">312</div><div class="rt" style="font-weight:500;">$9,044.00</div><div style="color:var(--mut);">Jun 19</div><div style="color:var(--mut);text-align:center;"><i class="ph ph-dots-three"></i></div>
+        </div>
+        <div class="tr" style="border-bottom:1px solid var(--bd);">
+          <div><span class="cb"></span></div>
+          <div style="display:flex;align-items:center;gap:9px;"><span class="av" style="width:24px;height:24px;font-size:10px;">GX</span><span style="font-weight:500;">Globex Inc</span></div>
+          <div><span class="chip" style="background:var(--orb);color:var(--or);border-color:var(--orbd);"><i class="ph ph-warning"></i>At risk</span></div>
+          <div class="rt">88</div><div class="rt" style="font-weight:500;color:var(--dg);">($1,240.00)</div><div style="color:var(--mut);">Jun 12</div><div style="color:var(--mut);text-align:center;"><i class="ph ph-dots-three"></i></div>
+        </div>
+        <div class="tr" style="border-bottom:1px solid var(--bd);">
+          <div><span class="cb"></span></div>
+          <div style="display:flex;align-items:center;gap:9px;"><span class="av" style="width:24px;height:24px;font-size:10px;">IL</span><span style="font-weight:500;">Initech LLC</span></div>
+          <div><span class="chip" style="background:var(--scb);color:var(--sc);border-color:var(--scbd);"><i class="ph-fill ph-check-circle"></i>Active</span></div>
+          <div class="rt">2,041</div><div class="rt" style="font-weight:500;">$112,900.00</div><div style="color:var(--mut);">Jun 22</div><div style="color:var(--mut);text-align:center;"><i class="ph ph-dots-three"></i></div>
+        </div>
+        <div class="tr">
+          <div><span class="cb"></span></div>
+          <div style="display:flex;align-items:center;gap:9px;"><span class="av" style="width:24px;height:24px;font-size:10px;background:var(--sunken);color:var(--mut);">UC</span><span style="font-weight:500;color:var(--mut);">Umbrella Co</span></div>
+          <div><span class="chip" style="background:var(--sunken);color:var(--mut);border-color:var(--bd);"><span class="dot" style="background:#9ca3af;"></span>Inactive</span></div>
+          <div class="rt" style="color:var(--mut);">0</div><div class="rt" style="color:var(--mut);">$0.00</div><div style="color:var(--mut);">Mar 03</div><div style="color:var(--mut);text-align:center;"><i class="ph ph-dots-three"></i></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--card);border:1px solid var(--bd);border-radius:9px;box-shadow:var(--ov);padding:8px 12px;flex-wrap:wrap;">
+        <span style="font-size:12.5px;font-weight:500;">1 selected</span>
+        <button class="tbtn" style="box-shadow:none;"><i class="ph ph-download"></i>Export</button>
+        <button class="tbtn" style="box-shadow:none;"><i class="ph ph-pencil-simple"></i>Edit terms</button>
+        <span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);cursor:pointer;"><i class="ph ph-x"></i>Clear</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--mut);flex-wrap:wrap;gap:8px;">
+        <span>1–50 of 1,240</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--bd);cursor:pointer;"><i class="ph ph-caret-left"></i></span>
+          <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--acc);color:var(--accfg);font-weight:500;">1</span>
+          <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;">2</span>
+          <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;">3</span>
+          <span style="padding:0 2px;">…</span>
+          <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--bd);cursor:pointer;"><i class="ph ph-caret-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="sec" id="reference">
+  <div class="eyebrow">04 — Written reference</div>
+  <h2 class="t">Tokens, rules &amp; governance</h2>
+  <p class="lead">The full spec also lives in <code style="font:500 13px ui-monospace,monospace;">UI-KIT.md</code> at the repo root. The essentials:</p>
+
+  <h3 class="t">Color tokens</h3>
+  <table class="tk">
+    <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Role</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><code>--background</code></td><td><span class="swatchdot" style="background:#fcfcfd;"></span>#fcfcfd</td><td>#0a0a0c</td><td>page canvas</td><td><span class="tag tag-adj">adjust ⚠</span></td></tr>
+      <tr><td><code>--card</code></td><td><span class="swatchdot" style="background:#fff;"></span>#ffffff</td><td>#141417</td><td>cards, table, tiles</td><td><span class="tag tag-keep">keep</span></td></tr>
+      <tr><td><code>--primary</code></td><td><span class="swatchdot" style="background:#5952E1;"></span>#5952E1</td><td>#8471EE</td><td>the one accent</td><td><span class="tag tag-keep">keep</span></td></tr>
+      <tr><td><code>--border</code></td><td><span class="swatchdot" style="background:#e8e8ee;"></span>#e8e8ee</td><td>#26262d</td><td>hairlines (warm)</td><td><span class="tag tag-adj">adjust ⚠</span></td></tr>
+      <tr><td><code>--ring</code></td><td><span class="swatchdot" style="background:#8471EE;"></span>#8471EE</td><td>#8471EE</td><td>focus glow</td><td><span class="tag tag-keep">keep</span></td></tr>
+      <tr><td><code>--success / warning / danger</code></td><td>triplet</td><td>lifted triplet</td><td>state only</td><td><span class="tag tag-keep">keep</span></td></tr>
+      <tr><td><code>--label-foreground</code></td><td><span class="swatchdot" style="background:#565d6b;"></span>#565d6b</td><td>#9a9aa5</td><td>overlines</td><td><span class="tag tag-add">add</span></td></tr>
+      <tr><td><code>--table-row-hover</code></td><td>neutral 3%</td><td>purple 8%</td><td>hover = neutral</td><td><span class="tag tag-add">add</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="t">Icon weights — Phosphor</h3>
+  <table class="tk">
+    <thead><tr><th>Context</th><th>Size</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr><td>table cell / dense row</td><td>16</td><td>regular (bold = active glyph)</td></tr>
+      <tr><td>row action · icon button</td><td>16</td><td>regular</td></tr>
+      <tr><td>tab / nav active</td><td>18</td><td>fill</td></tr>
+      <tr><td>KPI · header · primary button</td><td>18–20</td><td>regular</td></tr>
+      <tr><td>empty state / feature tile</td><td>32–48</td><td>duotone</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="font-size:13px;">Default <b style="font-weight:600;">regular @ 16px</b>, color via <code style="font:500 12px ui-monospace,monospace;">currentColor</code>. One weight per surface. Retires the heroicons + lucide split.</p>
+
+  <h3 class="t">Component catalog</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+    <div class="card" style="padding:11px 13px;"><div style="font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--sc);">In repo · keep</div><div style="font-size:12px;color:var(--mut);line-height:1.7;">Button · Badge · Card · MetricCard · DataTable · Select · MultiSelect · Input · Switch · Drawer · Sparkline · DateRangePicker · HealthBar</div></div>
+    <div class="card" style="padding:11px 13px;"><div style="font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--pri);">Build to spec</div><div style="font-size:12px;color:var(--mut);line-height:1.7;">IconButton · Textarea · Combobox · Checkbox · Radio · Tag · Tooltip · Popover · DropdownMenu · ContextMenu · Dialog · Tabs · SegmentedControl · Pagination · BulkActions · Avatar · Breadcrumb · Timeline · EmptyState · Skeleton · Toast · ProgressBar · CommandMenu</div></div>
+  </div>
+
+  <h3 class="t">Governance — the rule every agent follows</h3>
+  <div class="quote">
+    <p><b>Build only from the kit.</b> Every surface is assembled from these tokens, the Phosphor icon system, and the component catalog. Reach for the existing <code style="font:500 12px ui-monospace,monospace;">ui/src/ui/*</code> component first; build missing ones to the catalog spec.</p>
+    <p><b>Read tokens at the semantic / component layer only.</b> Never hardcode a hex, never invent a one-off color, shadow, duration, or radius.</p>
+    <p><b>Escalate, do not invent.</b> If you need a value, variant, component, or icon the kit doesn't define — stop and tell the user, with the gap and a proposed value. The kit is the contract; gaps are filled by amending the kit, not by local guesses.</p>
+    <p><b>Non-negotiables:</b> one accent (purple, only on <i>selected</i> — never hover) · tabular figures, never in prose · visible focus ring · status = color + icon + text · all numbers through one formatter · reduced-motion honored · Phosphor only.</p>
+  </div>
+
+  <h3 class="t">Changes that touch the signed-off desktop <span class="tag tag-warn" style="font-size:11px;">your call — you chose: elevate</span></h3>
+  <p class="muted" style="font-size:13px;">Surfaces <code style="font:500 12px ui-monospace,monospace;">#fbfbfc→#fcfcfd</code> · borders warmed · single radius → 6-tier set · gradient-lit primary button · type retune (24→22 / 28 display) · table hover neutral, purple reserved for selected · warm shadow ink. Applied everywhere, verified at 390 / 768 / 1024 / 1440 / 1920 in both themes before anything is final.</p>
+
+  <div style="margin-top:30px;padding:18px 20px;border-radius:12px;background:var(--rowh);border:1px solid var(--bd);">
+    <div style="font-size:14px;font-weight:600;margin-bottom:4px;">North Star</div>
+    <p style="margin:0;font-size:13.5px;color:var(--mut);">A precision instrument that happens to be beautiful — Stripe-dashboard-meets-Linear density where every number is engraved-sharp and aligned, every surface sits on a believable plane of warm light, and the single purple appears only where something is genuinely chosen or primary. A finance user should stare at a dense table of dollar figures for eight hours and feel the interface is quiet, exact, and on their side.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('tgl'), lab=document.getElementById('tgl-label');
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    root.setAttribute('data-theme',dark?'light':'dark');
+    lab.textContent=dark?'Dark':'Light';
+  });
+})();
+</script>
+</body>
+</html>
