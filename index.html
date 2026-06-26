@@ -107,7 +107,7 @@ html[data-theme="dark"] .spin{border-color:rgba(0,0,0,.3);border-top-color:#0a0a
 <div class="topbar">
   <div class="brand"><span class="mark"></span><span style="font-size:14px;font-weight:600;letter-spacing:-.01em;">Order-Rev UI Kit</span></div>
   <nav class="nav">
-    <a href="#overview">Overview</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#surfaces">Surfaces</a><a href="#reference">Reference</a>
+    <a href="#overview">Overview</a><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#surfaces">Surfaces</a><a href="#catalog">Catalog</a><a href="#reference">Reference</a>
   </nav>
   <span class="pill" style="margin-left:auto;">Draft · awaiting approval</span>
   <button class="tgl" id="tgl"><i class="ph ph-circle-half-tilt"></i><span id="tgl-label">Dark</span></button>
@@ -441,6 +441,182 @@ html[data-theme="dark"] .spin{border-color:rgba(0,0,0,.3);border-top-color:#0a0a
   </div>
 </section>
 
+<!-- CATALOG -->
+<section class="sec" id="catalog">
+  <div class="eyebrow">05 — Full component catalog</div>
+  <h2 class="t">Every primitive in the kit</h2>
+  <p class="lead">41 components, all assembled from the tokens above, Phosphor icons, and passing the QA gate. A representative gallery of the building blocks.</p>
+
+  <h3 class="t" style="margin-top:0;">Forms &amp; controls</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Checkbox · Radio · Switch</div>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="height:16px;width:16px;border-radius:4px;border:1.5px solid var(--inp);"></span><span style="font-size:13px;">Off</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="height:16px;width:16px;border-radius:4px;background:var(--pri);display:inline-flex;align-items:center;justify-content:center;color:#fff;"><i class="ph-bold ph-check" style="font-size:11px;"></i></span><span style="font-size:13px;">On</span></span>
+        <span style="height:16px;width:16px;border-radius:4px;background:var(--pri);display:inline-flex;align-items:center;justify-content:center;color:#fff;"><i class="ph-bold ph-minus" style="font-size:11px;"></i></span>
+        <span style="width:1px;height:18px;background:var(--bd);"></span>
+        <span style="height:16px;width:16px;border-radius:50%;border:1.5px solid var(--pri);display:inline-flex;align-items:center;justify-content:center;"><span style="height:6px;width:6px;border-radius:50%;background:var(--pri);"></span></span>
+        <span style="height:16px;width:16px;border-radius:50%;border:1.5px solid var(--inp);"></span>
+        <span style="width:1px;height:18px;background:var(--bd);"></span>
+        <span style="width:32px;height:18px;border-radius:999px;background:var(--pri);position:relative;display:inline-block;"><span style="position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);"></span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Segmented control · Icon button</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:inline-flex;background:var(--sunken);border-radius:9px;padding:3px;gap:2px;">
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;border-radius:7px;background:var(--card);box-shadow:var(--elev);">Day</span>
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;color:var(--mut);">Week</span>
+          <span style="font-size:12px;font-weight:500;padding:4px 10px;color:var(--mut);">Month</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn out" style="width:30px;padding:0;" aria-label="Edit"><i class="ph ph-pencil-simple"></i></button>
+          <button class="btn out" style="width:30px;padding:0;" aria-label="More"><i class="ph ph-dots-three"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Combobox</div>
+      <div style="display:flex;align-items:center;gap:7px;height:30px;border:1px solid var(--ring);border-radius:7px;padding:0 10px;background:var(--card);box-shadow:0 0 0 3px rgba(132,113,238,.18);font-size:13px;">
+        <i class="ph ph-magnifying-glass" style="color:var(--mut);"></i><span style="color:var(--mut);">Search clients…</span>
+      </div>
+      <div style="margin-top:6px;border:1px solid var(--bd);border-radius:11px;box-shadow:var(--ov);overflow:hidden;background:var(--card);">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;font-size:13px;background:var(--acc);color:var(--accfg);"><span>Acme Corporation</span><i class="ph-bold ph-check"></i></div>
+        <div style="padding:7px 10px;font-size:13px;">Northwind Traders</div>
+        <div style="padding:7px 10px;font-size:13px;">Globex Inc</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:10px;">Textarea</div>
+      <div style="width:100%;min-height:60px;border:1px solid var(--inp);border-radius:7px;background:var(--card);padding:8px 10px;font-size:13px;color:var(--mut);">Add a note about this account…</div>
+    </div>
+  </div>
+
+  <h3 class="t">Data display</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Avatar</div>
+      <div style="display:flex;align-items:flex-end;gap:10px;">
+        <span class="av" style="width:20px;height:20px;font-size:8px;">AC</span>
+        <span class="av" style="width:24px;height:24px;font-size:10px;">AC</span>
+        <span class="av" style="width:32px;height:32px;font-size:13px;">AC</span>
+        <span class="av" style="width:40px;height:40px;font-size:16px;position:relative;">AC<span style="position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--sc, #057a55);border:2px solid var(--card);"></span></span>
+        <span class="av" style="width:40px;height:40px;font-size:15px;border-radius:9px;background:var(--sunken);color:var(--mut);"><i class="ph-bold ph-storefront"></i></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Tag · Breadcrumb</div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+        <span style="display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:4px;background:var(--sunken);font-size:11px;font-weight:500;">Net 15<i class="ph-bold ph-x" style="font-size:10px;color:var(--mut);"></i></span>
+        <span style="display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:4px;background:var(--acc);color:var(--accfg);font-size:11px;font-weight:500;">Priority<i class="ph-bold ph-x" style="font-size:10px;"></i></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);">
+        <span>Clients</span><i class="ph ph-caret-right" style="font-size:12px;opacity:.6;"></i><span style="font-weight:500;color:var(--fg);">Acme Corporation</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Progress · Skeleton</div>
+      <div style="height:6px;border-radius:999px;background:var(--sunken);overflow:hidden;margin-bottom:6px;"><div style="height:100%;width:68%;border-radius:999px;background:var(--pri);"></div></div>
+      <div style="font-size:11px;color:var(--mut);margin-bottom:12px;">68% of credit used</div>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <span style="width:28px;height:28px;border-radius:50%;background:var(--sunken);"></span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;"><span style="height:9px;width:70%;border-radius:4px;background:var(--sunken);"></span><span style="height:9px;width:45%;border-radius:4px;background:var(--sunken);"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Timeline</div>
+      <div style="position:relative;padding-left:18px;">
+        <span style="position:absolute;left:4px;top:4px;bottom:8px;width:1px;background:linear-gradient(var(--bd),transparent);"></span>
+        <div style="position:relative;margin-bottom:10px;"><span style="position:absolute;left:-18px;top:2px;width:9px;height:9px;border-radius:50%;background:var(--pri);border:2px solid var(--card);box-shadow:0 0 0 1px var(--pri);"></span><div style="font-size:13px;font-weight:500;">Payment received</div><div style="font-size:12px;color:var(--mut);">$4,200 · Stripe</div></div>
+        <div style="position:relative;margin-bottom:10px;"><span style="position:absolute;left:-18px;top:2px;width:9px;height:9px;border-radius:50%;background:var(--card);border:1.5px solid var(--mut);"></span><div style="font-size:13px;font-weight:500;color:var(--mut);">Invoice sent</div></div>
+        <div style="position:relative;"><span style="position:absolute;left:-18px;top:2px;width:9px;height:9px;border-radius:50%;background:var(--card);border:1.5px solid var(--mut);"></span><div style="font-size:13px;font-weight:500;color:var(--mut);">Order shipped</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Pagination · Tabs</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:13px;margin-bottom:14px;">
+        <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--bd);"><i class="ph ph-caret-left"></i></span>
+        <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:var(--acc);color:var(--accfg);font-weight:500;">1</span>
+        <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;">2</span>
+        <span style="padding:0 2px;color:var(--mut);">…</span>
+        <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;">12</span>
+        <span style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid var(--bd);"><i class="ph ph-caret-right"></i></span>
+      </div>
+      <div style="display:flex;gap:2px;border-bottom:1px solid var(--bd);">
+        <span style="position:relative;font-size:13px;font-weight:600;padding:6px 10px;">Overview<span style="position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:999px;background:var(--pri);"></span></span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:6px 10px;">Activity</span>
+        <span style="font-size:13px;font-weight:500;color:var(--mut);padding:6px 10px;">Files</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="t">Overlays &amp; menus</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start;">
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Dropdown menu</div>
+      <div style="border:1px solid var(--bd);border-radius:12px;box-shadow:var(--ov);padding:5px 0;background:var(--card);">
+        <div style="display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;margin:0 4px;border-radius:7px;font-size:13px;"><i class="ph ph-pencil-simple" style="color:var(--mut);"></i>Edit<span style="margin-left:auto;" class="kbd">E</span></div>
+        <div style="display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;margin:0 4px;border-radius:7px;font-size:13px;background:var(--acc);color:var(--accfg);"><i class="ph-fill ph-check-circle"></i>Mark reviewed<span style="margin-left:auto;" class="kbd">R</span></div>
+        <div style="height:1px;background:var(--bd);margin:5px 8px;"></div>
+        <div style="display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;margin:0 4px;border-radius:7px;font-size:13px;color:#b42318;"><i class="ph ph-trash"></i>Delete</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Tooltip · Toast</div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px;position:relative;">
+        <span style="position:absolute;top:-6px;background:var(--fg);color:var(--bg);font-size:12px;padding:4px 8px;border-radius:6px;box-shadow:var(--ov);">Copy client ID</span>
+        <button class="btn out" style="margin-top:18px;">Hover me</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:9px;border:1px solid var(--bd);border-radius:9px;box-shadow:var(--ov);padding:9px 11px;background:var(--card);"><i class="ph-fill ph-check-circle" style="color:#057a55;font-size:17px;"></i><span style="font-size:13px;font-weight:500;">Saved</span><i class="ph ph-x" style="margin-left:auto;color:var(--mut);"></i></div>
+        <div style="display:flex;align-items:center;gap:9px;border:1px solid var(--bd);border-radius:9px;box-shadow:var(--ov);padding:9px 11px;background:var(--card);"><i class="ph-fill ph-x-circle" style="color:#b42318;font-size:17px;"></i><span style="font-size:13px;font-weight:500;">Charge failed</span><span style="margin-left:auto;font-size:12px;font-weight:500;color:var(--pri);">Retry</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ov" style="margin-bottom:12px;">Bulk actions · Popover</div>
+      <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:9px;box-shadow:var(--ov);padding:7px 11px;background:var(--card);margin-bottom:12px;">
+        <span style="font-size:12.5px;font-weight:500;">3 selected</span>
+        <button class="btn out" style="height:26px;box-shadow:none;font-size:12px;"><i class="ph ph-download"></i>Export</button>
+        <span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);"><i class="ph ph-x"></i>Clear</span>
+      </div>
+      <div style="border:1px solid var(--bd);border-radius:12px;box-shadow:var(--ov);padding:12px;background:var(--card);font-size:13px;color:var(--mut);">
+        Floating panel, teleported to escape clipping — collision-aware, closes on outside-click or Esc.
+      </div>
+    </div>
+
+    <div class="card" style="grid-column:span 2;min-width:0;">
+      <div class="ov" style="margin-bottom:12px;">Dialog · Command menu (⌘K)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="position:relative;min-height:150px;border-radius:11px;background:rgba(17,24,39,.28);display:flex;align-items:center;justify-content:center;padding:14px;">
+          <div style="width:100%;max-width:280px;background:var(--card);border-radius:12px;box-shadow:0 24px 56px -16px rgba(74,64,198,.3);padding:16px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;"><div style="font-size:15px;font-weight:600;">Delete client?</div><i class="ph ph-x" style="color:var(--mut);"></i></div>
+            <p style="font-size:13px;color:var(--mut);margin:4px 0 14px;">This permanently removes Acme Corporation and its history.</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn out" style="height:30px;">Cancel</button><button class="btn dan" style="height:30px;">Delete</button></div>
+          </div>
+        </div>
+        <div style="border:1px solid var(--bd);border-radius:12px;box-shadow:var(--ov);overflow:hidden;background:var(--card);">
+          <div style="display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--bd);font-size:14px;color:var(--mut);"><i class="ph ph-magnifying-glass"></i><span>Type a command…</span><span class="kbd" style="margin-left:auto;">⌘K</span></div>
+          <div style="padding:6px 0;">
+            <div style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--lbl);padding:4px 13px;">Actions</div>
+            <div style="display:flex;align-items:center;gap:9px;padding:6px 13px;font-size:13px;background:var(--sunken);"><i class="ph ph-plus" style="color:var(--mut);"></i>Create payment<span class="kbd" style="margin-left:auto;">C</span></div>
+            <div style="display:flex;align-items:center;gap:9px;padding:6px 13px;font-size:13px;"><i class="ph ph-pencil-simple" style="color:var(--mut);"></i>Edit terms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- REFERENCE -->
 <section class="sec" id="reference">
   <div class="eyebrow">04 — Written reference</div>
@@ -478,7 +654,7 @@ html[data-theme="dark"] .spin{border-color:rgba(0,0,0,.3);border-top-color:#0a0a
   <h3 class="t">Component catalog</h3>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
     <div class="card" style="padding:11px 13px;"><div style="font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--sc);">In repo · keep</div><div style="font-size:12px;color:var(--mut);line-height:1.7;">Button · Badge · Card · MetricCard · DataTable · Select · MultiSelect · Input · Switch · Drawer · Sparkline · DateRangePicker · HealthBar</div></div>
-    <div class="card" style="padding:11px 13px;"><div style="font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--pri);">Build to spec</div><div style="font-size:12px;color:var(--mut);line-height:1.7;">IconButton · Textarea · Combobox · Checkbox · Radio · Tag · Tooltip · Popover · DropdownMenu · ContextMenu · Dialog · Tabs · SegmentedControl · Pagination · BulkActions · Avatar · Breadcrumb · Timeline · EmptyState · Skeleton · Toast · ProgressBar · CommandMenu</div></div>
+    <div class="card" style="padding:11px 13px;"><div style="font-size:12.5px;font-weight:600;margin-bottom:7px;color:var(--accfg);">Built this kit · all gated ✓</div><div style="font-size:12px;color:var(--mut);line-height:1.7;">IconButton · Textarea · Combobox · Checkbox · Radio · Tag · Tooltip · Popover · DropdownMenu · ContextMenu · Dialog · Tabs · SegmentedControl · Pagination · Toolbar · Avatar · Breadcrumb · Timeline · EmptyState · Skeleton · Toast · ProgressBar · CommandMenu</div></div>
   </div>
 
   <h3 class="t">Governance — the rule every agent follows</h3>
